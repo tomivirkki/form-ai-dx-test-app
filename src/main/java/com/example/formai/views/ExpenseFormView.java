@@ -100,7 +100,7 @@ import com.vaadin.flow.router.Route;
  * validators apply to values the AI writes.</li>
  * <li>Send a prompt that violates a rule — for example an amount of <em>"minus
  * 20 euros"</em>, a date <em>"next month"</em>, or a large expense with no
- * justification such as <em>"Team offsite dinner, 850 euros"</em> — and observe
+ * justification such as <em>"Set the amount to 850 euros"</em> — and observe
  * what happens.</li>
  * <li>Confirm that an invalid value does not silently land in the form and that
  * the assistant is able to correct itself within the same message (for the large
