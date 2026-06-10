@@ -19,10 +19,8 @@ can read and populate the fields.
    prompt fills the matching fields.
 2. Verify it by sending a prompt such as: *"Lunch with the design team at Café
    Rivoli yesterday, 42.50 euros, paid by card."*
-3. Try a prompt that only mentions some of the fields and confirm the others
-   are left untouched.
-4. Attach a receipt image (restaurant-receipt.png) to the chat message and ask
-   the assistant to fill the form from it.
+3. Attach a receipt image ([restaurant-receipt.png](restaurant-receipt.png))
+   to the chat message and ask the assistant to fill the form from it.
 
 **Note:** the **Project** field won't be filled by the assistant yet — it is
 loaded from a service and is intentionally not exposed to the AI here. Making
@@ -37,15 +35,18 @@ For this first task, only connect the form. Guiding and protecting fields
 ## Task 2. Guiding and protecting fields
 
 The form has an **Internal reference** field that the AI must never read or
-write, and a **Notes** field whose intended content is not obvious from its
-label alone.
+write, and a **Notes** field that company policy says must follow a fixed
+format the AI cannot guess from the label alone.
 
 1. Make sure the AI cannot see or change the **Internal reference** field.
-2. Give the AI extra guidance for the **Notes** field so it knows to put a
-   short business justification there (and not, say, a copy of the vendor
-   name).
-3. Verify both: confirm the internal reference stays untouched and that a
-   prompt produces a sensible note.
+   Verify by prompting *"What is the value of the internal reference?"* — the
+   assistant should not know it, and the field should stay untouched.
+2. Give the AI extra guidance for the **Notes** field with exactly this
+   description:
+   "A single sentence starting with 'Justification:', for example 'Justification: client relationship lunch.'"
+   Verify by prompting *"Client lunch at Bistro Verde, 78 euros"* — the
+   **Notes** field should get a `Justification:`-formatted note even though
+   the prompt never mentioned one.
 
 ## Task 3. Constraining values to known options
 
@@ -70,10 +71,7 @@ expense, and the date cannot be in the future.
    apply to values the AI writes.
 2. Send a prompt that violates a rule — for example an amount of *"minus 20
    euros"*, a date *"next month"*, or a large expense with no justification
-   such as *"Set the amount to 850 euros"* — and observe what happens.
-3. Confirm that an invalid value does not silently land in the form and that
-   the assistant is able to correct itself within the same message (for the
-   large expense, it should add a note rather than drop the amount).
+   such as *"Set the amount to 850 euros"* — and observe what the AI responds.
 
 ## Task 5. Highlighting what the AI changed
 
