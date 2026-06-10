@@ -39,7 +39,9 @@ import com.vaadin.flow.server.streams.UploadHandler;
  * {@link AIAttachment}, with no typed chat message involved.
  *
  * <p>
- * Starting point: {@link com.example.formai.views.ExpenseFormView}.
+ * Starting point: {@link com.example.formai.views.ReceiptDropView}, which
+ * already contains all of this except the {@code AIAttachment} and the
+ * {@code prompt(message, attachments)} call in the upload handler.
  */
 @Route("solution/6")
 @PageTitle("Solution 6 - Filling the form from a dropped file")

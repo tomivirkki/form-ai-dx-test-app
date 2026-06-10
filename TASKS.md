@@ -5,7 +5,7 @@ The development view for this test is
 form, its `Binder` with validation, and a chat panel (message list, message
 input, and a button for attaching files) are already there. Nothing is
 connected to the AI yet — that is what the tasks below are about. Work through
-them in order, editing that view as you go.
+them in order, editing that view as you go (Task 6 has its own view).
 
 ## Task 1. Fill a form with the AI
 
@@ -89,16 +89,20 @@ see what actually changed.
 
 So far the assistant has been driven through the chat panel. But not every
 application wants a chat — sometimes the user should just drop a receipt onto
-the form and have it filled, with no conversation at all. The assistant can
-also be driven from your own code, including with an attached file.
+the form and have it filled, with no conversation at all.
 
-1. Remove the chat panel (message list and message input) from the view so
-   only the form remains.
-2. Let the user drop a receipt image or PDF directly onto the form.
-3. When a file is dropped, fill the form by prompting the orchestrator
-   programmatically — sending it the dropped file directly, instead of going
-   through the chat UI.
-4. Verify by dropping a receipt and confirming the form fields are populated.
+This task has its own view,
+`src/main/java/com/example/formai/views/ReceiptDropView.java` (route
+`/receipt-drop`), where the parts that are not the point of this task are
+already done: there is no chat, the form is wrapped in an upload drop zone,
+and an upload handler already receives the dropped file's bytes. Your job is
+the AI part.
+
+1. In the upload handler callback (marked with a TODO), make the dropped file
+   fill the form. There is no chat UI in this view, so you need to find
+   another way to drive the assistant.
+2. Verify by dropping [restaurant-receipt.png](restaurant-receipt.png) onto
+   the form and confirming the fields are populated.
 
 ## Task 7 (bonus). React to the assistant's turns
 
