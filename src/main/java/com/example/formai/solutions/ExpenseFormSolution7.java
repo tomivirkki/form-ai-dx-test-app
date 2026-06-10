@@ -1,15 +1,12 @@
 package com.example.formai.solutions;
 
 import java.time.LocalDate;
-import java.util.HashSet;
-import java.util.List;
 
 import com.example.formai.support.Expense;
 import com.example.formai.support.LLMProviders;
 import com.example.formai.support.Project;
 import com.example.formai.support.ProjectService;
 import com.example.formai.views.ChatPanel;
-import com.vaadin.flow.component.HasValue;
 import com.vaadin.flow.component.ai.form.FormAIController;
 import com.vaadin.flow.component.ai.form.ValueOptions;
 import com.vaadin.flow.component.ai.orchestrator.AIOrchestrator;
@@ -90,24 +87,13 @@ public class ExpenseFormSolution7 extends HorizontalLayout {
                 projectService::findByName);
 
         // === Task 5: highlight what the AI changed ===
-        var highlighted = new HashSet<HasValue<?, ?>>();
-        controller.addFieldValueChangedListener(changes -> {
-            highlighted.forEach(controller::hideHighlight);
-            highlighted.clear();
-            for (var change : changes) {
-                controller.showHighlight(change.field());
-                highlighted.add(change.field());
+        controller.addFieldValueChangedListener(changes -> changes.forEach(
+                change -> controller.showHighlight(change.field())));
+        binder.addValueChangeListener(event -> {
+            if (event.isFromClient()) {
+                controller.hideHighlight(event.getHasValue());
             }
         });
-        for (var field : List.<HasValue<?, ?>>of(vendor, amount, currency, date,
-                category, project, tags, reimbursable, notes)) {
-            field.addValueChangeListener(event -> {
-                if (event.isFromClient()) {
-                    controller.hideHighlight(field);
-                    highlighted.remove(field);
-                }
-            });
-        }
 
         // === Task 7: react to the assistant's turns ===
         // The request listener fires on every submitted prompt; the response

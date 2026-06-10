@@ -1,15 +1,12 @@
 package com.example.formai.solutions;
 
 import java.time.LocalDate;
-import java.util.HashSet;
-import java.util.List;
 
 import com.example.formai.support.Expense;
 import com.example.formai.support.LLMProviders;
 import com.example.formai.support.Project;
 import com.example.formai.support.ProjectService;
 import com.example.formai.views.ChatPanel;
-import com.vaadin.flow.component.HasValue;
 import com.vaadin.flow.component.ai.form.FormAIController;
 import com.vaadin.flow.component.ai.form.ValueOptions;
 import com.vaadin.flow.component.ai.orchestrator.AIOrchestrator;
@@ -91,28 +88,16 @@ public class ExpenseFormSolution5 extends HorizontalLayout {
 
         // === Task 5: highlight what the AI changed ===
         // The listener fires once per successful turn with the fields the AI
-        // changed. Highlight exactly those, clearing the previous turn's first.
-        // It runs on the UI thread, so showHighlight/hideHighlight need no
-        // ui.access(...).
-        var highlighted = new HashSet<HasValue<?, ?>>();
-        controller.addFieldValueChangedListener(changes -> {
-            highlighted.forEach(controller::hideHighlight);
-            highlighted.clear();
-            for (var change : changes) {
-                controller.showHighlight(change.field());
-                highlighted.add(change.field());
+        // changed. It runs on the UI thread, so showHighlight/hideHighlight
+        // need no ui.access(...).
+        controller.addFieldValueChangedListener(changes -> changes.forEach(
+                change -> controller.showHighlight(change.field())));
+        // Clear a field's highlight as soon as the user edits it themselves.
+        binder.addValueChangeListener(event -> {
+            if (event.isFromClient()) {
+                controller.hideHighlight(event.getHasValue());
             }
         });
-        // Clear a field's highlight as soon as the user edits it themselves.
-        for (var field : List.<HasValue<?, ?>>of(vendor, amount, currency, date,
-                category, project, tags, reimbursable, notes)) {
-            field.addValueChangeListener(event -> {
-                if (event.isFromClient()) {
-                    controller.hideHighlight(field);
-                    highlighted.remove(field);
-                }
-            });
-        }
 
         AIOrchestrator
                 .builder(LLMProviders.openAi(), LLMProviders.systemPrompt())
